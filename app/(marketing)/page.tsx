@@ -76,7 +76,7 @@ export default function HeroSection() {
               </div>
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-extrabold leading-tight tracking-tighter text-white">
                 Transform Your Body in{" "}
-                <span className="bg-clip-text text-transparent bg-gradient-to-r from-pink-400 to-pink-500">90 Days</span>
+                <span className="bg-clip-text text-transparent bg-gradient-to-r from-pink-400 to-pink-500">2 Weeks</span>
               </h1>
               <p className="text-base sm:text-lg md:text-2xl text-gray-200 leading-relaxed max-w-2xl mx-auto lg:mx-0 drop-shadow-md">
                 Revolutionary science-backed formula that helps you shed pounds naturally, boost metabolism, and reclaim your confidence.

@@ -98,7 +98,15 @@ export default async function AdminDashboard(props: {
                     <h1 className="text-2xl md:text-3xl font-black text-gray-900 tracking-tight">Shapes Lagos Admin</h1>
                     <p className="text-gray-500 text-xs md:text-sm">Manual verification workflow</p>
                 </div>
-                <LogoutButton />
+                <div className="flex items-center gap-3">
+                    <Link
+                        href="/admin/faq"
+                        className="px-4 py-2 bg-white border border-gray-200 text-gray-700 text-xs font-bold rounded-xl hover:border-pink-500 hover:text-pink-600 transition-colors shadow-sm"
+                    >
+                        Manage FAQs
+                    </Link>
+                    <LogoutButton />
+                </div>
             </div>
 
             {/* Stats Grid */}
