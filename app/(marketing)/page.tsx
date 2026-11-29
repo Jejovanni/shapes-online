@@ -105,7 +105,7 @@ export default function HeroSection() {
         <div className="container mx-auto px-4 sm:px-6 md:px-12 relative z-10">
           <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
             <span className="text-xs font-bold uppercase tracking-widest text-pink-400 bg-pink-500/10 border border-pink-500/20 px-3.5 py-1.5 rounded-full inline-block mb-3">
-              Why Shapes Lagos
+              Why Shapes Lagos?
             </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white">
               The Core <span className="bg-clip-text text-transparent bg-gradient-to-r from-pink-400 to-pink-500">Difference</span>

@@ -3,7 +3,7 @@ import LogoutButton from '@/components/admin/LogoutButton';
 import CopyButton from '@/components/admin/CopyButton'
 import { createClient } from '@supabase/supabase-js';
 import { updateOrderStatus } from '../actions';
-import { Clock, ExternalLink, TrendingUp, CheckCircle, AlertCircle } from 'lucide-react';
+import { Clock, ExternalLink, TrendingUp, CheckCircle, AlertCircle, Users, Eye } from 'lucide-react';
 import Link from 'next/link';
 
 // --- TYPES ---
@@ -90,6 +90,34 @@ export default async function AdminDashboard(props: {
     const totalRevenue = (allOrders || []).reduce((acc, order) => acc + (Number(order.total_amount) || 0), 0);
     const totalPages = Math.ceil((count || 0) / pageSize);
 
+    // 4. Fetch Visitor Analytics (Today & Total)
+    const todayStr = new Date().toISOString().slice(0, 10);
+    let totalVisitorsCount = 0;
+    let todayVisitorsCount = 0;
+
+    try {
+        const { data: totalVisits } = await supabase
+            .from('site_visits')
+            .select('visitor_id');
+        
+        if (totalVisits) {
+            const uniqueTotal = new Set(totalVisits.map(v => v.visitor_id));
+            totalVisitorsCount = uniqueTotal.size;
+        }
+
+        const { data: todayVisits } = await supabase
+            .from('site_visits')
+            .select('visitor_id')
+            .eq('visit_date', todayStr);
+
+        if (todayVisits) {
+            const uniqueToday = new Set(todayVisits.map(v => v.visitor_id));
+            todayVisitorsCount = uniqueToday.size;
+        }
+    } catch {
+        // Table not yet created or temporary error
+    }
+
     return (
         <div className="p-4 md:p-8 bg-gray-50 min-h-screen">
             {/* Header */}
@@ -111,6 +139,7 @@ export default async function AdminDashboard(props: {
 
             {/* Stats Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-12">
+                {/* Revenue Card */}
                 <div className="bg-zinc-900 p-6 rounded-3xl text-white shadow-xl">
                     <div className="flex justify-between items-start">
                         <p className="text-xs font-bold text-pink-400 uppercase tracking-widest mb-1">Page Revenue</p>
@@ -120,18 +149,40 @@ export default async function AdminDashboard(props: {
                     <p className="text-zinc-500 text-xs mt-2">{count || 0} total orders</p>
                 </div>
 
+                {/* Visitors Today Card */}
+                <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm">
+                    <div className="flex justify-between items-start">
+                        <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Visitors Today</p>
+                        <Eye size={16} className="text-pink-500" />
+                    </div>
+                    <h3 className="text-3xl font-black text-gray-900">{todayVisitorsCount.toLocaleString()}</h3>
+                    <p className="text-gray-400 text-xs mt-2">Active unique visits today</p>
+                </div>
+
+                {/* Total Visitors Card */}
+                <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm">
+                    <div className="flex justify-between items-start">
+                        <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Total Visitors</p>
+                        <Users size={16} className="text-blue-500" />
+                    </div>
+                    <h3 className="text-3xl font-black text-gray-900">{totalVisitorsCount.toLocaleString()}</h3>
+                    <p className="text-gray-400 text-xs mt-2">
+                        {totalVisitorsCount > 0 
+                            ? `${(((count || 0) / totalVisitorsCount) * 100).toFixed(1)}% order conversion` 
+                            : 'All-time unique visitors'}
+                    </p>
+                </div>
+
+                {/* Top Customer Card */}
                 {topCustomers && topCustomers.length > 0 ? (
-                    topCustomers.slice(0, 3).map((customer, index) => (
-                        <Link
-                            key={customer.email}
-                            href={`/admin/customers/${encodeURIComponent(customer.email)}`}
-                            className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm hover:border-pink-300 transition-all group"
-                        >
-                            <p className="text-xs font-bold text-gray-400 uppercase mb-1">Top Customer #{index + 1}</p>
-                            <h3 className="text-sm font-bold truncate group-hover:text-pink-600 transition-colors mb-1">{customer.email}</h3>
-                            <p className="text-xl font-black text-zinc-900">₦{customer.total_spent.toLocaleString()}</p>
-                        </Link>
-                    ))
+                    <Link
+                        href={`/admin/customers/${encodeURIComponent(topCustomers[0].email)}`}
+                        className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm hover:border-pink-300 transition-all group"
+                    >
+                        <p className="text-xs font-bold text-gray-400 uppercase mb-1">Top Customer #1</p>
+                        <h3 className="text-sm font-bold truncate group-hover:text-pink-600 transition-colors mb-1">{topCustomers[0].email}</h3>
+                        <p className="text-xl font-black text-zinc-900">₦{topCustomers[0].total_spent.toLocaleString()}</p>
+                    </Link>
                 ) : (
                     <div className="bg-white p-6 rounded-3xl border border-dashed border-gray-200 flex items-center justify-center text-gray-400 text-xs text-center italic">
                         No customer data yet
