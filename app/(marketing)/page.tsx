@@ -79,7 +79,7 @@ export default function HeroSection() {
                 <span className="bg-clip-text text-transparent bg-gradient-to-r from-pink-400 to-pink-500">2 Weeks</span>
               </h1>
               <p className="text-base sm:text-lg md:text-2xl text-gray-200 leading-relaxed max-w-2xl mx-auto lg:mx-0 drop-shadow-md">
-                Revolutionary science-backed formula that helps you shed pounds naturally, boost metabolism, and reclaim your confidence.
+                Revolutionary Nature-backed formula that helps you shed pounds naturally, boost metabolism, and reclaim your confidence.
               </p>
               <div className="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 pt-4">
                 <Link href="#shop" className="inline-flex items-center justify-center rounded-xl transition-colors duration-300 font-bold whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500 text-lg sm:text-xl px-8 sm:px-10 py-4 sm:py-5 h-auto w-full sm:w-auto bg-gradient-to-r from-pink-400 to-pink-500 hover:from-pink-600 hover:to-pink-700 shadow-2xl text-white active:scale-95">
