@@ -69,7 +69,7 @@ export default function ContactPage() {
           <div className="pt-4">
             <h3 className="text-xl font-semibold text-pink-500 mb-3">Operating Hours</h3>
             <p className="text-gray-300">Monday - Friday: 9am - 5pm WAT</p>
-            <p className="text-gray-300">Weekends: Closed</p>
+            <p className="text-gray-300">Weekends: 9am - 2pm WAT</p>
           </div>
         </div>
       </div>
