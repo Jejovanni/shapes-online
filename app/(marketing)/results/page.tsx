@@ -1,8 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { createClient } from '@supabase/supabase-js';
 import { Sparkles, ArrowRight, Star } from 'lucide-react';
+import TestimonialsSlider from './TestimonialsSlider';
 
 export const revalidate = 60; // Revalidate every 60 seconds
 
@@ -59,7 +59,7 @@ export default async function ResultsPage() {
                 </div>
             </header>
 
-            {/* RESULTS GALLERY */}
+            {/* RESULTS SLIDER */}
             <main className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
                 {images.length === 0 ? (
                     <div className="bg-gray-900 border border-gray-800 rounded-3xl p-12 text-center max-w-md mx-auto">
@@ -68,28 +68,7 @@ export default async function ResultsPage() {
                         </p>
                     </div>
                 ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-                        {images.map((item, index) => (
-                            <div
-                                key={item.name || index}
-                                className="group relative bg-gray-900 rounded-2xl overflow-hidden border border-gray-800 hover:border-pink-500/50 transition-all duration-300 shadow-xl"
-                            >
-                                <div className="relative aspect-[4/5] w-full bg-gray-900 overflow-hidden">
-                                    <Image
-                                        src={item.url}
-                                        alt={`Shapes Lagos Customer Transformation ${index + 1}`}
-                                        fill
-                                        sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                                        loading={index < 4 ? 'eager' : 'lazy'}
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                                        <span className="text-xs font-bold text-pink-300">Verified Result ✓</span>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+                    <TestimonialsSlider images={images} />
                 )}
 
                 {/* BOTTOM CALL TO ACTION */}
