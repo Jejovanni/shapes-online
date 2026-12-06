@@ -63,7 +63,7 @@ export default function HeroSection() {
       {/* 1. HERO SECTION */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <Image src="/images/Shapes_Banner2.jpeg" alt="Hero Background" fill priority className="object-cover" sizes="100vw" quality={90} />
+          <Image src="/images/Shapes_Banner2.jpeg" alt="Hero Background" fill priority fetchPriority="high" className="object-cover" sizes="100vw" quality={75} />
           <div className="absolute inset-0 bg-gradient-to-b from-gray-900/50 via-gray-900/70 to-gray-500/90" />
         </div>
         <div className="container mx-auto px-4 sm:px-6 md:px-12 py-20 relative z-10 text-center lg:text-left">
@@ -87,7 +87,7 @@ export default function HeroSection() {
                 </Link>
                 <Link
                   href="/results"
-                  className="inline-flex items-center justify-center rounded-xl transition-all duration-300 font-bold whitespace-nowrap border border-white/30 text-white backdrop-blur-sm hover:bg-pink-500 hover:border-pink-500 text-lg sm:text-xl px-8 sm:px-10 py-4 sm:py-5 h-auto w-full sm:w-auto active:scale-95 shadow-lg"
+                  className="inline-flex items-center justify-center rounded-xl transition-all duration-300 font-bold whitespace-nowrap border border-white/40 bg-black/50 text-white backdrop-blur-sm hover:bg-pink-500 hover:border-pink-500 text-lg sm:text-xl px-8 sm:px-10 py-4 sm:py-5 h-auto w-full sm:w-auto active:scale-95 shadow-lg"
                 >
                   See Results
                 </Link>

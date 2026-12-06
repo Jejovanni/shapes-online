@@ -128,6 +128,7 @@ export const Header = () => {
                         <span className="text-xl font-black tracking-widest text-pink-500">MENU</span>
                         <button
                             onClick={() => setIsDrawerOpen(false)}
+                            aria-label="Close menu"
                             className="p-2 rounded-full bg-pink-900/20 text-pink-400 hover:bg-pink-900/40 transition-all"
                         >
                             <X className="h-6 w-6" />
