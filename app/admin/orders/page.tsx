@@ -202,6 +202,7 @@ export default async function AdminDashboard(props: {
                     <table className="w-full text-left min-w-[800px] md:min-w-full">
                         <thead className="bg-gray-50/50 border-b border-gray-100">
                             <tr>
+                                <th className="p-4 md:p-5 font-bold text-xs uppercase text-gray-400">Date & Time</th>
                                 <th className="p-4 md:p-5 font-bold text-xs uppercase text-gray-400">Customer</th>
                                 <th className="p-4 md:p-5 font-bold text-xs uppercase text-gray-400">Contact & Address</th>
                                 <th className="p-4 md:p-5 font-bold text-xs uppercase text-gray-400">Items</th>
@@ -214,6 +215,24 @@ export default async function AdminDashboard(props: {
                         <tbody className="divide-y divide-gray-50">
                             {orders?.map((order) => (
                                 <tr key={order.id} className="hover:bg-gray-50/50 transition-colors group">
+                                    <td className="p-4 md:p-5 whitespace-nowrap">
+                                        <div className="font-bold text-xs text-gray-900">
+                                            {new Date(order.created_at).toLocaleDateString('en-NG', {
+                                                day: 'numeric',
+                                                month: 'short',
+                                                year: 'numeric',
+                                                timeZone: 'Africa/Lagos',
+                                            })}
+                                        </div>
+                                        <div className="text-[11px] text-gray-500 flex items-center gap-1 mt-0.5">
+                                            <Clock size={10} className="text-gray-400" />
+                                            {new Date(order.created_at).toLocaleTimeString('en-NG', {
+                                                hour: '2-digit',
+                                                minute: '2-digit',
+                                                timeZone: 'Africa/Lagos',
+                                            })}
+                                        </div>
+                                    </td>
                                     <td className="p-4 md:p-5">
                                         <div className="flex items-center gap-2">
                                             <div>
