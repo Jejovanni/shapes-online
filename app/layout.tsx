@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Shapes Lagos | Transform Your Body in 90 Days",
+  title: "Shapes Lagos | Transform Your Body in 2 Weeks",
   description: "Join the #1 weight loss transformation program. Shop premium supplements and start your journey today.",
   icons: {
     icon: "/favicon.ico", // The standard favicon (32x32)
