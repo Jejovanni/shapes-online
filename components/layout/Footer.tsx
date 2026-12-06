@@ -24,7 +24,7 @@ export const Footer = () => {
                         <p className="font-semibold text-pink-600 uppercase tracking-wider mb-3">Help & Support</p>
                         <ul className="space-y-2 text-sm">
                             {/* <li><a href="/account" className="hover:text-pink-100 transition duration-300">My Account</a></li> */}
-                            <li><a href="/orders" className="hover:text-pink-100 transition duration-300">Track Order</a></li>
+                            <li><Link href="/orders" className="hover:text-pink-100 transition duration-300">Track Order</Link></li>
                             <li><Link href="/returns" className="hover:text-pink-100 transition duration-300">Returns & Refunds</Link></li>
                             <li><Link href="/faq" className="hover:text-pink-100 transition duration-300">FAQ</Link></li>
                         </ul>
