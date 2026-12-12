@@ -29,9 +29,10 @@ export default function HeroSection() {
   }, []);
 
   const products: Product[] = [
-    { id: "1", name: "Shapes Lagos Premium kit", price: 480000, description: "The 90 days total weightloss wellness plan, the top of our product line.", image: "/images/IMG-20261122-WA0001.jpg" },
-    { id: "2", name: "Shapes Lagos Platinum Kit", price: 326000, description: "Contains the new and improved Bum & slim tea. All natural ingredients.", image: "/images/IMG-20261122-WA0003.jpg" },
-    { id: "3", name: "Shapes Lagos Signature kit", price: 164000, description: "Contains a comprehensive weight loss regimen including the skinny coffee and protein shake for healthy nutrition.", image: "/images/IMG-20261122-WA0002.jpg" },
+    { id: "1", name: "Shapes Lagos Premium kit", price: 465000, description: "The 90 days total weightloss wellness plan, the top of our product line.", image: "/images/shapes_promo_Premium_kit.jpeg" },
+    { id: "2", name: "Shapes Lagos Platinum Kit", price: 310000, description: "Contains the new and improved Bum & slim tea. All natural ingredients.", image: "/images/shapes_promo_Platinum_kit.jpeg" },
+    { id: "3", name: "Shapes Lagos Signature kit", price: 155000, description: "Contains a comprehensive weight loss regimen including the skinny coffee and protein shake for healthy nutrition.", image: "/images/shapes_promo_Signature_kit.jpeg" },
+    { id: "4", name: "Shapes Lagos VVIP Kit with Coffee & Protein Shake", price: 143000, description: "Our VVIP kit everything inclusive.", image: "/images/shapes_promo_VVIP.jpeg" },
   ];
 
   // Add to Cart Logic
@@ -59,6 +60,25 @@ export default function HeroSection() {
 
   return (
     <main className="bg-gray-900 text-white font-sans min-h-screen">
+
+      {/* PROMO ROLLING BANNER */}
+      <Link
+        href="#shop"
+        className="block w-full bg-gradient-to-r from-pink-600 via-pink-500 to-pink-600 text-white border-b border-pink-400/30 overflow-hidden py-2.5 sm:py-3 shadow-md relative z-20"
+        aria-label="End of the year promo: 12th Dec - 20th Dec. Shop now"
+      >
+        <div className="animate-marquee items-center whitespace-nowrap">
+          {[...Array(6)].map((_, i) => (
+            <span
+              key={i}
+              className="mx-6 sm:mx-10 text-xs sm:text-sm font-black tracking-wider uppercase flex items-center gap-3 animate-promo-flash"
+            >
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-current" />
+              END OF THE YEAR PROMO! Promo runs from 12th Dec - 20th Dec. Take advantage and shop NOW!
+            </span>
+          ))}
+        </div>
+      </Link>
 
       {/* 1. HERO SECTION */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
