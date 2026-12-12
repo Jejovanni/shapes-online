@@ -64,7 +64,7 @@ export default function HeroSection() {
       {/* PROMO ROLLING BANNER */}
       <Link
         href="#shop"
-        className="block w-full bg-gradient-to-r from-pink-600 via-pink-500 to-pink-600 text-white border-b border-pink-400/30 overflow-hidden py-2.5 sm:py-3 shadow-md relative z-20"
+        className="block w-full bg-gradient-to-r from-pink-600 via-pink-500 to-pink-600 text-white border-b border-pink-400/30 overflow-hidden py-2.5 sm:py-3 shadow-md sticky top-20 z-40"
         aria-label="End of the year promo: 12th Dec - 20th Dec. Shop now"
       >
         <div className="animate-marquee items-center whitespace-nowrap">
