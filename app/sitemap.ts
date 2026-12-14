@@ -11,8 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { path: '/faq', priority: 0.8, changeFrequency: 'weekly' as const },
         { path: '/contact', priority: 0.7, changeFrequency: 'monthly' as const },
         { path: '/orders', priority: 0.6, changeFrequency: 'monthly' as const },
-        { path: '/cart', priority: 0.5, changeFrequency: 'weekly' as const },
-        { path: '/checkout', priority: 0.5, changeFrequency: 'weekly' as const },
         { path: '/shipping', priority: 0.4, changeFrequency: 'monthly' as const },
         { path: '/returns', priority: 0.4, changeFrequency: 'monthly' as const },
         { path: '/terms', priority: 0.3, changeFrequency: 'yearly' as const },
