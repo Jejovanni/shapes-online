@@ -15,6 +15,7 @@ import IconPlaceholder from '@/components/IconPlaceholder';
 export default function HeroSection() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [cartCount, setCartCount] = useState<number>(0);
+  const [toastProduct, setToastProduct] = useState<string | null>(null);
 
   // Initialize Cart Count
   useEffect(() => {
@@ -54,6 +55,10 @@ export default function HeroSection() {
       localStorage.setItem('cart', JSON.stringify(newCart));
       setCartCount(newCart.length);
       window.dispatchEvent(new Event('cartUpdated'));
+      setToastProduct(product.name);
+      setTimeout(() => {
+        setToastProduct((prev) => (prev === product.name ? null : prev));
+      }, 3500);
     } catch (error) {
       console.error("Failed to add to cart", error);
     }
@@ -238,6 +243,30 @@ export default function HeroSection() {
           animation: slideIn 1s ease-out forwards;
         }
       `}</style>
+      {/* SLEEK ADD TO CART TOAST */}
+      {toastProduct && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-5 right-5 z-50 max-w-sm bg-gray-950/95 backdrop-blur-md border border-pink-500/40 text-white px-4 py-3.5 rounded-2xl shadow-2xl shadow-pink-500/20 flex items-center gap-3 animate-entrance"
+        >
+          <div className="w-8 h-8 rounded-full bg-pink-500/20 border border-pink-500/40 text-pink-400 flex items-center justify-center flex-shrink-0">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <div className="text-xs sm:text-sm min-w-0">
+            <p className="font-bold text-white truncate">{toastProduct}</p>
+            <p className="text-gray-400 text-[11px]">Added to your cart</p>
+          </div>
+          <Link
+            href="/cart"
+            className="ml-2 px-3 py-1.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold whitespace-nowrap transition-colors"
+          >
+            View Cart
+          </Link>
+        </div>
+      )}
     </main>
   );
 }

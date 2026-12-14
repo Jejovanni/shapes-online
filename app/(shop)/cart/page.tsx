@@ -227,9 +227,16 @@ const CartPage = () => {
 
                                 <Link
                                     href="/checkout"
-                                    className="w-full inline-block text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-6 px-10 rounded-xl shadow-lg shadow-emerald-900/20 transition-all transform active:scale-95 mb-4"
+                                    className="w-full inline-block text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-6 px-10 rounded-xl shadow-lg shadow-emerald-900/20 transition-all transform active:scale-95 mb-3"
                                 >
                                     Proceed to Checkout
+                                </Link>
+
+                                <Link
+                                    href="/#shop"
+                                    className="w-full inline-block text-center text-pink-400 hover:text-pink-300 text-sm font-semibold py-2 transition-colors mb-2"
+                                >
+                                    ← Keep Shopping
                                 </Link>
 
                                 <p className="text-center text-xs text-gray-500 uppercase tracking-widest font-semibold pt-8">
