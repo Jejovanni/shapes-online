@@ -19,14 +19,14 @@ export default function HeroSection() {
 
   // Initialize Cart Count
   useEffect(() => {
-    const savedCart = localStorage.getItem('cart');
-    if (savedCart) {
-      try {
+    try {
+      const savedCart = localStorage.getItem('cart');
+      if (savedCart) {
         const currentCart: CartItem[] = JSON.parse(savedCart);
         setCartCount(currentCart.length);
-      } catch (e) {
-        console.error("Error parsing cart:", e);
       }
+    } catch (e) {
+      console.error("Error reading cart:", e);
     }
   }, []);
 
