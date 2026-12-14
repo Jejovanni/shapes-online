@@ -4,10 +4,11 @@ import React, { useState, useEffect } from 'react';
 import { Product, CartItem } from '@/types';
 import Link from 'next/link';
 import Image from 'next/image';
+import dynamic from 'next/dynamic';
 
 // Imported UI Components
 import ProductCard from '@/components/ProductCard';
-import QuickViewModal from '@/components/QuickViewModal';
+const QuickViewModal = dynamic(() => import('@/components/QuickViewModal'), { ssr: false });
 import Button from '@/components/Button';
 import IconPlaceholder from '@/components/IconPlaceholder';
 
@@ -83,7 +84,7 @@ export default function HeroSection() {
       {/* 1. HERO SECTION */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <Image src="/images/Shapes_Banner2.jpeg" alt="Hero Background" fill priority fetchPriority="high" className="object-cover" sizes="100vw" quality={75} />
+          <Image src="/images/Shapes_Banner2.jpeg" alt="Hero Background" fill priority fetchPriority="high" className="object-cover" sizes="100vw" quality={60} />
           <div className="absolute inset-0 bg-gradient-to-b from-gray-900/50 via-gray-900/70 to-gray-500/90" />
         </div>
         <div className="container mx-auto px-4 sm:px-6 md:px-12 py-20 relative z-10 text-center lg:text-left">
