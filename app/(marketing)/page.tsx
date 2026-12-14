@@ -91,7 +91,7 @@ export default function HeroSection() {
             <div className="space-y-6 sm:space-y-8 animate-entrance">
               <div className="inline-block px-3 py-1.5 sm:px-4 sm:py-2 bg-pink-500/20 backdrop-blur-md rounded-full border border-pink-500/30">
                 <span className="text-pink-300 font-semibold text-[10px] sm:text-xs md:text-sm tracking-widest uppercase">
-                  #1 Transformation Formula
+                  #1 Shapes Lagos Transformation Formula
                 </span>
               </div>
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-extrabold leading-tight tracking-tighter text-white">
@@ -99,7 +99,7 @@ export default function HeroSection() {
                 <span className="bg-clip-text text-transparent bg-gradient-to-r from-pink-400 to-pink-500">2 Weeks</span>
               </h1>
               <p className="text-base sm:text-lg md:text-2xl text-gray-200 leading-relaxed max-w-2xl mx-auto lg:mx-0 drop-shadow-md">
-                Revolutionary Nature-backed formula that helps you shed pounds naturally, boost metabolism, and reclaim your confidence.
+                Shapes Lagos&apos;s revolutionary nature-backed formula helps you shed pounds naturally, boost metabolism, and reclaim your confidence.
               </p>
               <div className="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 pt-4">
                 <Link href="#shop" className="inline-flex items-center justify-center rounded-xl transition-colors duration-300 font-bold whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500 text-lg sm:text-xl px-8 sm:px-10 py-4 sm:py-5 h-auto w-full sm:w-auto bg-gradient-to-r from-pink-400 to-pink-500 hover:from-pink-600 hover:to-pink-700 shadow-2xl text-white active:scale-95">
@@ -198,8 +198,8 @@ export default function HeroSection() {
         <div className="container mx-auto px-4 sm:px-6 md:px-12">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 sm:mb-16 gap-4">
             <div className="text-left">
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-2 sm:mb-4">Shop Our <span className="text-pink-500">Supplements</span></h2>
-              <p className="text-base sm:text-lg text-gray-400">Premium solutions tailored for your transformation.</p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-2 sm:mb-4">Shop <span className="text-pink-500">Shapes Lagos</span></h2>
+              <p className="text-base sm:text-lg text-gray-400">Premium Shapes Lagos supplements tailored for your transformation.</p>
             </div>
             <Link href="/cart" className="text-pink-400 hover:text-pink-300 font-bold flex items-center gap-2 bg-pink-500/10 px-4 py-2 rounded-lg transition-colors w-full sm:w-auto justify-center">
               <span className="text-lg sm:text-xl">🛒</span> View Cart ({cartCount})
