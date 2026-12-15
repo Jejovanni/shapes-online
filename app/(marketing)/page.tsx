@@ -31,10 +31,10 @@ export default function HeroSection() {
   }, []);
 
   const products: Product[] = [
-    { id: "1", name: "Shapes Lagos Premium kit", price: 465000, description: "The 90 days total weightloss wellness plan, the top of our product line.", image: "/images/shapes_promo_Premium_kit.jpeg" },
-    { id: "2", name: "Shapes Lagos Platinum Kit", price: 310000, description: "Contains the new and improved Bum & slim tea. All natural ingredients.", image: "/images/shapes_promo_Platinum_kit.jpeg" },
-    { id: "3", name: "Shapes Lagos Signature kit", price: 155000, description: "Contains a comprehensive weight loss regimen including the skinny coffee and protein shake for healthy nutrition.", image: "/images/shapes_promo_Signature_kit.jpeg" },
-    { id: "4", name: "Shapes Lagos VVIP Kit with Coffee & Protein Shake", price: 143000, description: "Our VVIP kit everything inclusive.", image: "/images/shapes_promo_VVIP.jpeg" },
+    { id: "1", name: "Shapes Lagos Premium kit", price: 463000, originalPrice: 465000, description: "The 90 days total weightloss wellness plan, the top of our product line.", image: "/images/shapes_promo_Premium_kit.jpeg" },
+    { id: "2", name: "Shapes Lagos Platinum Kit", price: 308000, originalPrice: 310000, description: "Contains the new and improved Bum & slim tea. All natural ingredients.", image: "/images/shapes_promo_Platinum_kit.jpeg" },
+    { id: "3", name: "Shapes Lagos Signature kit", price: 153000, originalPrice: 155000, description: "Contains a comprehensive weight loss regimen including the skinny coffee and protein shake for healthy nutrition.", image: "/images/shapes_promo_Signature_kit.jpeg" },
+    { id: "4", name: "Shapes Lagos VVIP Kit with Coffee & Protein Shake", price: 141000, originalPrice: 143000, description: "Our VVIP kit everything inclusive.", image: "/images/shapes_promo_VVIP.jpeg" },
   ];
 
   // Add to Cart Logic

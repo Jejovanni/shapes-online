@@ -31,6 +31,11 @@ export default function ProductCard({ product, onQuickView, onAddToCart }: Produ
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
                 />
+                {product.originalPrice && product.originalPrice > product.price && (
+                    <span className="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-full bg-pink-600 text-white text-[10px] font-black uppercase tracking-wider shadow-lg">
+                        ₦{(product.originalPrice - product.price).toLocaleString()} OFF
+                    </span>
+                )}
                 <button
                     onClick={() => onQuickView(product)}
                     className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white font-bold backdrop-blur-sm z-10"
@@ -41,7 +46,14 @@ export default function ProductCard({ product, onQuickView, onAddToCart }: Produ
 
             <div className="p-4 sm:p-6 flex flex-col flex-grow">
                 <h3 className="text-lg sm:text-xl font-bold mb-2">{product.name}</h3>
-                <p className="text-pink-400 text-xl sm:text-2xl font-black mb-3">{formatNaira(product.price)}</p>
+                <div className="flex items-baseline gap-2.5 mb-3 flex-wrap">
+                    <p className="text-pink-400 text-xl sm:text-2xl font-black">{formatNaira(product.price)}</p>
+                    {product.originalPrice && product.originalPrice > product.price && (
+                        <span className="text-gray-500 text-sm sm:text-base font-semibold line-through">
+                            {formatNaira(product.originalPrice)}
+                        </span>
+                    )}
+                </div>
                 <p className="text-gray-400 text-xs sm:text-sm mb-6 flex-grow">{product.description}</p>
 
                 {/* Using the shared Button here */}
