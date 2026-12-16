@@ -7,8 +7,8 @@ export default function VisitorTracker() {
     const pathname = usePathname();
 
     useEffect(() => {
-        // Do not track visits on admin pages
-        if (!pathname || pathname.startsWith('/admin')) return;
+        // Do not track visits on admin or orders pages
+        if (!pathname || pathname.startsWith('/admin') || pathname.startsWith('/orders')) return;
 
         try {
             // Keep a consistent visitor session token in sessionStorage (or localStorage)

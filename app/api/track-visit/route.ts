@@ -5,8 +5,8 @@ export async function POST(req: Request) {
     try {
         const { pathname, sessionId } = await req.json().catch(() => ({}));
 
-        // Ignore admin pages from visitor tracking
-        if (!pathname || pathname.startsWith('/admin')) {
+        // Ignore admin and orders pages from visitor tracking
+        if (!pathname || pathname.startsWith('/admin') || pathname.startsWith('/orders')) {
             return NextResponse.json({ skipped: true });
         }
 
