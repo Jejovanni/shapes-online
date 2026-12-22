@@ -31,9 +31,9 @@ export default function HeroSection() {
   }, []);
 
   const products: Product[] = [
-    { id: "1", name: "Shapes Lagos Premium kit", price: 478000, originalPrice: 480000, description: "The 90 days total weightloss wellness plan, the top of our product line.", image: "/images/IMG-20261122-WA0001.jpg" },
-    { id: "2", name: "Shapes Lagos Platinum Kit", price: 324000, originalPrice: 326000, description: "Contains the new and improved Bum & slim tea. All natural ingredients.", image: "/images/IMG-20261122-WA0003.jpg" },
-    { id: "3", name: "Shapes Lagos Signature kit", price: 162000, originalPrice: 164000, description: "Contains a comprehensive weight loss regimen including the skinny coffee and protein shake for healthy nutrition.", image: "/images/IMG-20261122-WA0002.jpg" },
+    { id: "1", name: "Shapes Lagos Premium kit", price: 480000, description: "The 90 days total weightloss wellness plan, the top of our product line.", image: "/images/IMG-20261122-WA0001.jpg" },
+    { id: "2", name: "Shapes Lagos Platinum Kit", price: 326000, description: "Contains the new and improved Bum & slim tea. All natural ingredients.", image: "/images/IMG-20261122-WA0003.jpg" },
+    { id: "3", name: "Shapes Lagos Signature kit", price: 164000, description: "Contains a comprehensive weight loss regimen including the skinny coffee and protein shake for healthy nutrition.", image: "/images/IMG-20261122-WA0002.jpg" },
     // { id: "4", name: "Shapes Lagos VVIP Kit with Coffee & Protein Shake", price: 141000, originalPrice: 143000, description: "Our VVIP kit everything inclusive.", image: "/images/shapes_promo_VVIP.jpeg" },
   ];
 
@@ -71,7 +71,7 @@ export default function HeroSection() {
       <Link
         href="#shop"
         className="block w-full bg-gradient-to-r from-pink-600 via-pink-500 to-pink-600 text-white border-b border-pink-400/30 overflow-hidden py-2.5 sm:py-3 shadow-md sticky top-20 z-40"
-        aria-label="Website promo: ₦2000 off when you shop on the website. Take advantage and shop now"
+        aria-label="Shop the best weight loss supplement in the world! You must lose weight and slay."
       >
         <div className="animate-marquee items-center whitespace-nowrap">
           {[...Array(6)].map((_, i) => (
@@ -80,7 +80,7 @@ export default function HeroSection() {
               className="mx-6 sm:mx-10 text-xs sm:text-sm font-black tracking-wider uppercase flex items-center gap-3 animate-promo-flash"
             >
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-current" />
-              WEBSITE PROMO! ₦2000 OFF WHEN YOU SHOP ON THE WEBSITE. TAKE ADVANTAGE AND SHOP NOW!
+              SHOP THE BEST WEIGHT LOSS SUPPLEMENT IN THE WORLD! YOU MUST LOSE WEIGHT AND SLAY.
             </span>
           ))}
         </div>
