@@ -1,6 +1,6 @@
 "use client";
 
-import React from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import { Product } from '@/types';
 import Button from '@/components/Button'; // Importing the shared button
@@ -20,6 +20,13 @@ const formatNaira = (amount: number) => {
 };
 
 export default function ProductCard({ product, onQuickView, onAddToCart }: ProductCardProps) {
+    const [isExpanded, setIsExpanded] = useState(false);
+    const isLong = product.description.length > 100;
+    const displayDescription =
+        isLong && !isExpanded
+            ? `${product.description.slice(0, 100).trim()}...`
+            : product.description;
+
     return (
         <div className="group bg-gray-900 rounded-2xl overflow-hidden border border-gray-800 hover:border-pink-500/50 transition-all duration-300 flex flex-col h-full w-full">
 
@@ -54,7 +61,18 @@ export default function ProductCard({ product, onQuickView, onAddToCart }: Produ
                         </span>
                     )}
                 </div>
-                <p className="text-gray-400 text-xs sm:text-sm mb-6 flex-grow">{product.description}</p>
+                <p className="text-gray-400 text-xs sm:text-sm mb-6 flex-grow leading-relaxed">
+                    {displayDescription}
+                    {isLong && (
+                        <button
+                            type="button"
+                            onClick={() => setIsExpanded(!isExpanded)}
+                            className="text-pink-400 hover:text-pink-300 font-semibold ml-1.5 cursor-pointer underline-offset-2 hover:underline"
+                        >
+                            {isExpanded ? 'Show less' : 'Read more'}
+                        </button>
+                    )}
+                </p>
 
                 {/* Using the shared Button here */}
                 <Button
