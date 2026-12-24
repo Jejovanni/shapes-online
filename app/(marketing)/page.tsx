@@ -31,14 +31,15 @@ export default function HeroSection() {
   }, []);
 
   const products: Product[] = [
-    { id: "1", name: "Shapes Lagos Premium kit", price: 480000, description: "The 90 days total weightloss wellness plan, the top of our product line.", image: "/images/IMG-20261122-WA0001.jpg" },
-    { id: "2", name: "Shapes Lagos Platinum Kit", price: 326000, description: "Contains the new and improved Bum & slim tea. All natural ingredients.", image: "/images/IMG-20261122-WA0003.jpg" },
-    { id: "3", name: "Shapes Lagos Signature kit", price: 164000, description: "Contains a comprehensive weight loss regimen including the skinny coffee and protein shake for healthy nutrition.", image: "/images/IMG-20261122-WA0002.jpg" },
-    { id: "5", name: "Natural Slimming Coffee Blend", price: 28000, description: "Made with antioxidant rich natural ingredients, our coffee supports your weight management journey by supporting metabolism, appetite control, digestion and regular bowel movements. It also helps accelerate fat burning as part of your daily wellness routine.", image: "/images/Shapeslagos_coffee.png" },
-    { id: "6", name: "Protein Shake", price: 28000, description: "Specially formulated with protein, essential nutrients and carefully selected ingredients to support fat burning, curb appetite, reduce cravings and support muscle maintenance during weight loss. Also helps to avoid loose skin.", image: "/images/Shapeslagos_protein_shake.jpg.jpeg" },
-    { id: "7", name: "Oolong Tea Blend", price: 25000, description: "Your daily cup of goodness, naturally rich in antioxidants to support digestion, ease bloating and complement your body's natural cleansing processes. Enjoy a lighter, more comfortable feeling while supporting your weight loss management routine and tummy goals.", image: "/images/Shapeslagos_tea.jpg.jpeg" },
-    { id: "8", name: "VVIP Fat Blaster", price: 45000, description: "Kick start your body's fat burning process and accelerate the burn from the start of your day! Your morning wellness fuel, formulated to support metabolism and help your body burn fat as you go about your daily activities.", image: "/images/Shapeslagos_Fat_balster food.png" },
-    { id: "9", name: "Slim Capsule", price: 30000, description: "Burn & Slim is your nighttime wellness companion, designed to support your weight loss management journey while you enjoy a good night's rest. Sleep like a baby, stay consistent and wake up with a new body for a new day!", image: "/images/Shapeslagos_Slim_capsule.png" },
+    { id: "1", name: "Shapes Lagos Premium kit", price: 456000, originalPrice: 480000, description: "The 90 days total weightloss wellness plan, the top of our product line.", image: "/images/IMG-20261122-WA0001.jpg" },
+    { id: "2", name: "Shapes Lagos Platinum Kit", price: 304000, originalPrice: 326000, description: "Contains the new and improved Bum & slim tea. All natural ingredients.", image: "/images/IMG-20261122-WA0003.jpg" },
+    { id: "3", name: "Shapes Lagos Signature kit", price: 152000, originalPrice: 164000, description: "Contains a comprehensive weight loss regimen including the skinny coffee and protein shake for healthy nutrition.", image: "/images/IMG-20261122-WA0002.jpg" },
+    { id: "5", name: "Natural Slimming Coffee Blend", price: 25000, originalPrice: 28000, description: "Made with antioxidant rich natural ingredients, our coffee supports your weight management journey by supporting metabolism, appetite control, digestion and regular bowel movements. It also helps accelerate fat burning as part of your daily wellness routine.", image: "/images/Shapeslagos_coffee.png" },
+    { id: "6", name: "Protein Shake", price: 25000, originalPrice: 28000, description: "Specially formulated with protein, essential nutrients and carefully selected ingredients to support fat burning, curb appetite, reduce cravings and support muscle maintenance during weight loss. Also helps to avoid loose skin.", image: "/images/Shapeslagos_protein_shake.jpg.jpeg" },
+    { id: "7", name: "Oolong Tea Blend", price: 22000, originalPrice: 25000, description: "Your daily cup of goodness, naturally rich in antioxidants to support digestion, ease bloating and complement your body's natural cleansing processes. Enjoy a lighter, more comfortable feeling while supporting your weight loss management routine and tummy goals.", image: "/images/Shapeslagos_tea.jpg.jpeg" },
+    { id: "8", name: "VVIP Fat Blaster", price: 42000, originalPrice: 45000, description: "Kick start your body's fat burning process and accelerate the burn from the start of your day! Your morning wellness fuel, formulated to support metabolism and help your body burn fat as you go about your daily activities.", image: "/images/Shapeslagos_Fat_balster food.png" },
+    { id: "9", name: "Slim Capsule", price: 27000, originalPrice: 30000, description: "Burn & Slim is your nighttime wellness companion, designed to support your weight loss management journey while you enjoy a good night's rest. Sleep like a baby, stay consistent and wake up with a new body for a new day!", image: "/images/Shapeslagos_Slim_capsule.png" },
+    { id: "10", name: "Magic Flat Tummy Blaster Herb", price: 22000, originalPrice: 25000, description: "Our Intense Detoxification formula is packed with powerful natural antioxidants and thoughtfully formulated for individuals who need more intensive digestive support. Especially suitable for those experiencing sluggish or difficult bowel movements, occasional constipation and frequent bloating. Designed to support intense digestive cleansing, improved bowel movement, relief from occasional constipation, reduction of bloating and digestive discomfort, and overall gut and digestive wellness.", image: "/images/Shapeslagos_Flat_Tummy_Herb.jpg.jpeg" },
   ];
 
   // Add to Cart Logic
@@ -75,7 +76,7 @@ export default function HeroSection() {
       <Link
         href="#shop"
         className="block w-full bg-gradient-to-r from-pink-600 via-pink-500 to-pink-600 text-white border-b border-pink-400/30 overflow-hidden py-2.5 sm:py-3 shadow-md sticky top-20 z-40"
-        aria-label="Shop the best weight loss supplement in the world! You must lose weight and slay."
+        aria-label="End of year appreciation sales from Dec 14th-Jan 4th. Take advantage and shop now!"
       >
         <div className="animate-marquee items-center whitespace-nowrap">
           {[...Array(6)].map((_, i) => (
@@ -84,7 +85,7 @@ export default function HeroSection() {
               className="mx-6 sm:mx-10 text-xs sm:text-sm font-black tracking-wider uppercase flex items-center gap-3 animate-promo-flash"
             >
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-current" />
-              SHOP THE BEST WEIGHT LOSS SUPPLEMENT IN THE WORLD! YOU MUST LOSE WEIGHT AND SLAY.
+              END OF YEAR APPRECIATION SALES FROM DEC 14TH-JAN 4TH. TAKE ADVANTAGE AND SHOP NOW!
             </span>
           ))}
         </div>
@@ -146,7 +147,7 @@ export default function HeroSection() {
             {[
               {
                 title: '100% Natural',
-                desc: 'Pure science-backed botanicals without fillers or harmful additives.',
+                desc: 'Made with carefully selected natural ingredients to support fat burning, boost metabolism and help your body burn fat faster without stress.',
                 icon: (
                   <svg className="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 2L4 9v11a2 2 0 002 2h12a2 2 0 002-2V9l-8-7z" />
@@ -165,7 +166,7 @@ export default function HeroSection() {
               },
               {
                 title: 'Sustained Energy',
-                desc: 'All-day vibrant energy and focus with zero crashes or jitters.',
+                desc: 'Packed with essential nutrients your body needs to support daily activities, fuel your body, maintain energy levels and keep you feeling active throughout the day.',
                 icon: (
                   <svg className="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
@@ -174,7 +175,7 @@ export default function HeroSection() {
               },
               {
                 title: 'Non-Habit Forming',
-                desc: 'Gentle on your body, safe for everyday wellness and long-term results.',
+                desc: 'Natural, safe with no negative side effect. The only side effect is drastic weight loss.',
                 icon: (
                   <svg className="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
